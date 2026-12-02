@@ -1,0 +1,25 @@
+{
+  "session" : {
+    "fileStates" : {
+      "README.md" : {
+        "scroll" : [
+          0,
+          0
+        ],
+        "selection" : [
+          0,
+          0
+        ],
+        "top" : [
+          0,
+          -32
+        ]
+      }
+    },
+    "openFiles" : [
+      "README.md"
+    ],
+    "selectedFile" : "README.md"
+  },
+  "version" : 1
+}
