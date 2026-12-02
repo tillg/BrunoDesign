@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Casting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Mono:wght@500&family=Fredoka:wght@600&family=Archivo+Black&family=Space+Grotesk:wght@700&family=Sora:wght@700&family=Baloo+2:wght@800&family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Caveat:wght@700&family=DM+Serif+Display&family=Bangers&family=Chakra+Petch:wght@700&family=Figtree:wght@500&family=Josefin+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Layout: casting sheet. 2-col grid of casting cards, each a live 3D turntable with logo lockup + spec. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column }
+.stage { position: relative }
+.stage canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; cursor: grab; touch-action: pan-y }
+.stage canvas:active { cursor: grabbing }
+.lockup { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none }
+.lockup svg { width: 46px; height: 46px; display: block }
+.lockup span { font-size: 26px; line-height: 1 }
+.lockup .app svg { width: 46px; height: 46px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)) }
+.dl { justify-self: start; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer }
+.dl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.stage .badges { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px }
+.info { padding: 18px 20px 20px; display: grid; gap: 12px }
+.title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap }
+.title h2 { font: 700 1.7rem/1 var(--display); margin: 0; letter-spacing: -0.01em }
+.title .kind { color: var(--muted); font-size: 14px; margin-left: 8px; font-family: var(--body); font-weight: 500; letter-spacing: 0 }
+.meter { display: flex; align-items: center; gap: 10px; font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums }
+.meter .bars { display: inline-flex; gap: 3px }
+.meter .bars b { width: 14px; height: 6px; border-radius: 2px; background: var(--chip) }
+.meter .bars b.on { background: var(--fg) }
+.why { margin: 0; font-size: 15px }
+dl { margin: 0; display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 6px 12px; font-size: 14px }
+dt { font: 500 11.5px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+dd { margin: 0 }
+.tags { display: flex; flex-wrap: wrap; gap: 6px }
+.tags span { font-size: 12.5px; background: var(--chip); padding: 3px 9px; border-radius: 999px }
+section.notes { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+@media (max-width: 760px) { section.notes { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pagenav" aria-label="Pages"><a href="personas.html" aria-current="page">Personas</a><a href="styles.html">Style sets</a><a href="bruno.html">Bruno</a><a href="design-system.html">Design system</a></nav>
+  <header>
+    <div class="eyebrow">Explainer persona · 21 candidates</div>
+    <h1>Persona Casting</h1>
+    <p>Candidates for a recurring 3D guide in explainer pages and videos. Each one is a live model built only from simple primitives (spheres, boxes, cylinders, cones, rings), so the part count is roughly what you would model in Blender. Every persona has a flat logo mark that takes its colors from the active style.</p>
+    <p>Drag a model to turn it. Pick a style set to see every persona and logo in that look; the <a href="styles.html">Style sets</a> page shows each set in detail.</p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Preview options">
+    <span class="lbl">Style set</span>
+    <div class="chips" id="chips"></div>
+    <button class="toggle" id="sil" aria-pressed="false">Silhouette test</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="notes">
+    <div class="note">
+      <h3>Shortlist</h3>
+      <ol>
+        <li><strong>Drip</strong> is the most versatile: one body, the widest range of motion (squash, split, flow) and no strong brand overlaps.</li>
+        <li><strong>Bruno</strong> or <strong>Rocco</strong> if you want a full-body, sporty character: arms and legs allow pointing, high fives and running between sections, at roughly double the rigging effort.</li>
+        <li><strong>Kubi</strong> for tech and data topics; copies of it can become the content itself.</li>
+      </ol>
+    </div>
+    <div class="note">
+      <h3>Production rules for any choice</h3>
+      <ul>
+        <li>Single-body personas: under about 12 parts and 3 to 6 bones. Full-body personas: about 18 parts and a simple 12 to 16 bone biped rig.</li>
+        <li>Do facial expressions with shape keys or swapped eye textures, not a facial rig.</li>
+        <li>The character and its logo must be recognisable in solid black. Use the silhouette test above.</li>
+        <li>Map colors to roles (primary, secondary, accent, ink), never to fixed hex values, so model and logo fit every style set.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js"></script>
+<script src="livereload.js"></script>
+<script>
+(function () {
+  const K = window.PersonaKit;
+  let styleId = "toon";
+  try { styleId = localStorage.getItem("persona-style") || styleId; } catch (e) {}
+  const grid = document.getElementById("grid");
+  const chips = document.getElementById("chips");
+  const cards = [];
+
+  K.STYLES.forEach((s) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.id = s.id;
+    b.innerHTML = '<span class="sym dots">' + ["primary", "secondary", "accent", "bg"].map((r) => '<i style="background:' + s.colors[r] + '"></i>').join("") + "</span>" + s.name;
+    b.addEventListener("click", () => setStyle(s.id));
+    chips.appendChild(b);
+  });
+
+  K.PERSONAS.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="stage"><canvas aria-label="3D model of ' + p.name + ", " + p.kind + '"></canvas><div class="lockup"></div>' +
+        (p.full || p.from || p.robot || p.insect ? '<span class="badges">' + (p.robot ? '<span class="badge">Robot</span>' : "") + (p.insect ? '<span class="badge">Insect</span>' : "") + (p.full ? '<span class="badge">Full body · sporty</span>' : "") + (p.from ? '<span class="badge">from ' + p.from + "</span>" : "") + "</span>" : "") + "</div>" +
+      '<div class="info">' +
+        '<div class="title"><h2>' + p.name + '<span class="kind">' + p.kind + "</span></h2>" +
+        '<div class="meter" title="Modelling and rigging effort"><span class="bars">' + [1, 2, 3, 4, 5].map((n) => '<b class="' + (n <= p.complexity ? "on" : "") + '"></b>').join("") + '</span><span class="parts"></span></div></div>' +
+        '<p class="why">' + p.why + "</p>" +
+        "<dl><dt>Character</dt><dd>" + p.personality + "</dd><dt>Moves well</dt><dd>" + p.moves + "</dd><dt>Watch out</dt><dd>" + p.watch + "</dd></dl>" +
+        '<div class="tags">' + p.tags.map((t) => "<span>" + t + "</span>").join("") + "</div>" +
+        '<button class="dl" type="button">Download app icon (1024 px PNG)</button>' +
+      "</div>";
+    grid.appendChild(card);
+    cards.push({ p, v: K.mountViewer(card.querySelector("canvas")), parts: card.querySelector(".parts"), lockup: card.querySelector(".lockup") });
+    card.querySelector(".dl").addEventListener("click", () => downloadIcon(p));
+  });
+
+  function setStyle(id) {
+    const s = K.style(id);
+    styleId = s.id;
+    try { localStorage.setItem("persona-style", s.id); } catch (e) {}
+    chips.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === s.id)));
+    cards.forEach(({ p, v, parts, lockup }) => {
+      parts.textContent = v.set(s, p) + " parts";
+      lockup.innerHTML = K.logo(p.id, s) + '<i class="app">' + K.appIcon(p.id, s, true) + "</i>" + '<span style="font-family:\'' + s.fonts.display + '\',sans-serif;color:' + s.colors.ink + '">' + p.name + "</span>";
+    });
+  }
+  // Square 1024 px PNG for the App Store; iOS rounds the corners itself.
+  function downloadIcon(p) {
+    const s = K.style(styleId);
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 1024;
+      cv.getContext("2d").drawImage(img, 0, 0, 1024, 1024);
+      cv.toBlob((b) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = p.id + "-" + s.id + "-app-icon-1024.png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(K.appIcon(p.id, s, false));
+  }
+
+  setStyle(styleId);
+
+  const sil = document.getElementById("sil");
+  sil.addEventListener("click", () => {
+    const on = sil.getAttribute("aria-pressed") !== "true";
+    sil.setAttribute("aria-pressed", String(on));
+    cards.forEach(({ v }) => v.setSilhouette(on));
+  });
+})();
+</script>
+</body>
+</html>

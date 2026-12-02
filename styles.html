@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Sets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Fredoka:wght@500;600&family=Nunito:wght@400;700&family=Archivo+Black&family=Jost:wght@400;500&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Mono:wght@400;700&family=Sora:wght@500;700&family=Manrope:wght@400;600&family=Baloo+2:wght@600;800&family=Outfit:wght@400;700&family=Plus+Jakarta+Sans:wght@500;800&family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Inter:wght@400;500;600&family=DM+Serif+Display&family=DM+Sans:wght@400;600&family=Bangers&family=Comic+Neue:wght@400;700&family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@400;600&family=Figtree:wght@400;500&family=Nunito+Sans:wght@400;600&family=Patrick+Hand&family=Josefin+Sans:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+/* Layout: one swatch book. Each style is a spread: left = specimen in the style's own world, right = spec sheet in neutral chrome. */
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 24px }
+.jump a { width: 24px; height: 24px; border-radius: 50%; display: block; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line) }
+.jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.list { display: grid; gap: 28px }
+.set { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; scroll-margin-top: 140px }
+@media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr) } }
+.spec { padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0 }
+.spec .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.spec .idx { font-size: 13px; opacity: .7 }
+.spec h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05 }
+.spec .mood { margin: 0; font-size: 16px; opacity: .85 }
+.spec .stage { position: relative }
+.spec canvas { display: block; width: 100%; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 10px; cursor: grab; touch-action: pan-y }
+.spec .lockup { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none }
+.spec .lockup svg { width: 40px; height: 40px; display: block }
+.spec .lockup span { font-size: 22px; line-height: 1 }
+.spec > svg { display: block; width: 100%; height: auto; max-width: 100% }
+.sheet { padding: 24px; display: grid; gap: 18px; align-content: start; min-width: 0 }
+.sheet h3 { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px }
+.sw { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px }
+@media (max-width: 520px) { .sw { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.sw div { min-width: 0 }
+.sw i { display: block; aspect-ratio: 1; max-width: 100%; border-radius: 8px; border: 1px solid var(--line) }
+.sw b { display: block; font: 500 11px var(--body); margin-top: 4px }
+.sw code { display: block; font: 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums }
+.type { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 4px 10px; font-size: 14px; align-items: baseline }
+.type span:nth-child(odd) { font: 11.5px var(--mono); color: var(--muted) }
+.sheet ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 14px }
+.sheet p { margin: 0; font-size: 14px }
+.use { font-size: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline }
+.use b { font-weight: 600 }
+footer.note { margin-top: 40px }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pagenav" aria-label="Pages"><a href="personas.html">Personas</a><a href="styles.html" aria-current="page">Style sets</a><a href="bruno.html">Bruno</a><a href="design-system.html">Design system</a></nav>
+  <header>
+    <div class="eyebrow">Design system · 17 directions</div>
+    <h1>Style Sets</h1>
+    <p>Complete looks for explainer pages and videos. Each set defines a palette by role, a type pairing, drawing rules for 2D diagrams, and a 3D render recipe, so web pages, logos, illustrations and rendered movie frames all match.</p>
+    <p>The 3D preview and logo use the personas from <a href="personas.html">Persona Casting</a>. Pick which persona to preview below.</p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Preview options">
+    <span class="lbl">Persona</span>
+    <div class="chips" id="chips"></div>
+  </div>
+  <nav class="jump" id="jump" aria-label="Jump to style set"></nav>
+
+  <div class="list" id="list"></div>
+
+  <footer class="note">
+    <h3>How a set becomes the system</h3>
+    <ul>
+      <li>Every color has a role: <code>bg</code>, <code>surface</code>, <code>ink</code>, <code>primary</code>, <code>secondary</code>, <code>accent</code>, <code>light</code>. Web CSS, SVG diagrams, logos and Blender materials all reference the role, so you can switch the style without touching the persona.</li>
+      <li>The persona body is <code>primary</code>, its details <code>secondary</code>, highlights, props and sportswear <code>accent</code>, and eyes and outlines <code>ink</code>. That holds in every set.</li>
+      <li>Pick one set as the default and at most one alternate (for example a dark one for security topics). Seventeen looks in production would dilute recognition.</li>
+    </ul>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js"></script>
+<script src="livereload.js"></script>
+<script>
+(function () {
+  const K = window.PersonaKit;
+  const list = document.getElementById("list");
+  const jump = document.getElementById("jump");
+  const chips = document.getElementById("chips");
+  const ROLES = ["bg", "surface", "ink", "primary", "secondary", "accent", "light"];
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  function contrast(bgHex, inkHex) {
+    const h = bgHex.replace("#", ""), r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? inkHex : "#FFFFFF";
+  }
+  function diagram(s, i) {
+    const c = s.colors, o = s.svg, id = "f" + i;
+    const sw = o.stroke, rx = o.radius, dash = o.dash ? ' stroke-dasharray="' + o.dash + '"' : "";
+    const filt = o.rough || o.glow ? ' filter="url(#' + id + ')"' : "";
+    const nodes = [["Question", "primary", 20], ["Process", "secondary", 200], ["Answer", "accent", 380]];
+    let defs = "", g = "";
+    if (o.rough) defs = '<filter id="' + id + '"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>';
+    if (o.glow) defs = '<filter id="' + id + '" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    if (o.halftone) {
+      defs += '<pattern id="h' + i + '" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.8" fill="' + (o.dot || c.primary) + '" opacity="' + (o.dot ? ".22" : ".35") + '"/></pattern>';
+      g += '<rect x="0" y="0" width="540" height="140" fill="url(#h' + i + ')"/>';
+    }
+    nodes.forEach(([label, role, x], n) => {
+      const fill = o.fill ? c[role] : "none";
+      const stroke = o.fill ? c.ink : (role === "accent" ? c.accent : c.ink);
+      const txt = o.fill ? (role === "secondary" && s.id !== "nightlab" ? contrast(c[role], c.ink) : contrast(c[role], c.ink)) : stroke;
+      if (o.misreg) g += '<rect x="' + (x + 3) + '" y="33" width="140" height="64" rx="' + rx + '" fill="' + c[role] + '" style="mix-blend-mode:multiply" opacity=".9"/>';
+      if (o.angular && n === 1) g += '<polygon points="' + x + ",65 " + (x + 20) + ",30 " + (x + 120) + ",30 " + (x + 140) + ",65 " + (x + 120) + ",100 " + (x + 20) + ',100" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+      else g += '<rect x="' + x + '" y="30" width="140" height="70" rx="' + rx + '" fill="' + (o.misreg ? "none" : fill) + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + (o.fill ? "" : dash) + "/>";
+      g += '<text x="' + (x + 70) + '" y="71" text-anchor="middle" font-family="\'' + s.fonts.body + '\', sans-serif" font-size="17" font-weight="600" fill="' + (o.misreg ? c.ink : txt) + '">' + label + "</text>";
+      if (n < 2) {
+        const ax = x + 148, bx = x + 172;
+        g += '<line x1="' + ax + '" y1="65" x2="' + (bx - 6) + '" y2="65" stroke="' + c.ink + '" stroke-width="' + sw + '"' + dash + ' stroke-linecap="round"/>';
+        g += '<polygon points="' + bx + ",65 " + (bx - 9) + ",59 " + (bx - 9) + ',71" fill="' + c.ink + '"/>';
+      }
+    });
+    if (o.halftone) g += '<g transform="translate(470 4)"><path d="M30 0l7 14 15-5-6 14 14 7-14 7 6 14-15-5-7 14-7-14-15 5 6-14-14-7 14-7-6-14 15 5z" fill="' + c.accent + '" stroke="' + c.ink + '" stroke-width="2.5"/><text x="30" y="35" text-anchor="middle" font-family="Bangers, sans-serif" font-size="16" fill="' + c.ink + '">POW</text></g>';
+    if (s.id === "blueprint" || o.dims) {
+      const mono = s.id === "blueprint" ? "'IBM Plex Mono', monospace" : "'" + s.fonts.body + "', sans-serif";
+      g += '<line x1="20" y1="118" x2="520" y2="118" stroke="' + c.ink + '" stroke-width="1" opacity=".6"/><line x1="20" y1="112" x2="20" y2="124" stroke="' + c.ink + '"/><line x1="520" y1="112" x2="520" y2="124" stroke="' + c.ink + '"/>';
+      g += '<text x="270" y="134" text-anchor="middle" font-family="' + mono + '" font-size="11" fill="' + c.ink + '" opacity=".75">3 STEPS · 500 mm</text>';
+      if (o.dims) g += '<circle cx="380" cy="30" r="9" fill="' + c.accent + '"/><text x="380" y="34" text-anchor="middle" font-family="' + mono + '" font-size="11" font-weight="600" fill="#fff">1</text>';
+    }
+    return '<svg viewBox="0 0 540 140" role="img" aria-label="Sample explainer diagram in ' + s.name + '"><defs>' + defs + "</defs><g" + filt + ">" + g + "</g></svg>";
+  }
+
+  const sets = [];
+  K.STYLES.forEach((s, i) => {
+    const c = s.colors;
+    const el = document.createElement("section");
+    el.className = "set";
+    el.id = s.id;
+    const display = "'" + s.fonts.display + "', sans-serif", body = "'" + s.fonts.body + "', sans-serif";
+    el.innerHTML =
+      '<div class="spec" style="background:' + (s.pattern || c.bg) + ";color:" + c.ink + ";font-family:" + body + '">' +
+        '<div class="top"><span class="idx">Set ' + String(i + 1).padStart(2, "0") + " / " + K.STYLES.length + '</span><span class="idx">' + s.render + " render</span></div>" +
+        '<h2 style="font-family:' + display + ";font-weight:" + (s.id === "chalk" ? 700 : s.id === "graphite" || s.id === "greengraphite" ? 500 : 800) + '">' + s.name + "</h2>" +
+        '<p class="mood">' + s.mood + "</p>" +
+        '<div class="stage"><canvas aria-label="3D persona preview in ' + s.name + '"></canvas><div class="lockup"></div></div>' +
+        diagram(s, i) +
+      "</div>" +
+      '<div class="sheet">' +
+        '<p class="use"><span><b>Best for:</b> ' + s.use + "</span>" + (s.from ? '<span class="badge">from ' + s.from + "</span>" : "") + "</p>" +
+        '<div><h3>Palette by role</h3><div class="sw">' + ROLES.map((r) => '<div><i style="background:' + c[r] + '"></i><b>' + r + "</b><code>" + c[r] + "</code></div>").join("") + "</div></div>" +
+        '<div><h3>Type</h3><div class="type"><span>Display</span><span style="font-family:' + display + ';font-size:20px;font-weight:700">' + s.fonts.display + '</span><span>Body</span><span style="font-family:' + body + ';font-size:15px">' + s.fonts.body + ": How does a request reach the server?</span></div></div>" +
+        "<div><h3>Drawing rules</h3><ul>" + s.rules.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul></div>" +
+        "<div><h3>3D / Blender recipe</h3><p>" + esc(s.recipe) + "</p></div>" +
+        "<div><h3>Motion</h3><p>" + esc(s.motion) + "</p></div>" +
+      "</div>";
+    list.appendChild(el);
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.title = s.name;
+    a.style.background = "linear-gradient(135deg," + c.primary + " 50%," + c.accent + " 50%)";
+    jump.appendChild(a);
+    sets.push({ s, v: K.mountViewer(el.querySelector("canvas")), lockup: el.querySelector(".lockup") });
+  });
+
+  // persona picker: same chip component as the style picker on the personas page, symbol = logo mark
+  const chipStyle = K.style("toon");
+  K.PERSONAS.forEach((p) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.id = p.id;
+    b.title = p.kind;
+    b.innerHTML = '<span class="sym">' + K.logo(p.id, chipStyle) + "</span>" + p.name;
+    b.addEventListener("click", () => setPersona(p.id));
+    chips.appendChild(b);
+  });
+
+  function setPersona(id) {
+    const p = K.persona(id);
+    try { localStorage.setItem("styles-persona", p.id); } catch (e) {}
+    chips.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === p.id)));
+    sets.forEach(({ s, v, lockup }) => {
+      v.set(s, p);
+      lockup.innerHTML = K.logo(p.id, s) + '<span style="font-family:\'' + s.fonts.display + '\',sans-serif;color:' + s.colors.ink + '">' + p.name + "</span>";
+    });
+  }
+  let pid = "bolt";
+  try { pid = localStorage.getItem("styles-persona") || pid; } catch (e) {}
+  setPersona(pid);
+})();
+</script>
+</body>
+</html>

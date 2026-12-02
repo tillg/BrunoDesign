@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Graphite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="green-graphite.css">
+<style>
+/* Documentation chrome only. Everything visible on this page uses the tokens from green-graphite.css. */
+.gg-sidebar .brand { display: flex; align-items: center; gap: 10px; padding: 4px 12px 8px; color: var(--gg-sidebar-text-2); font: 500 16px var(--gg-font-heading) }
+.gg-sidebar .brand svg { width: 28px; height: 28px }
+.gg-sidebar .theme { display: flex; gap: 2px; margin: 16px 12px 0; padding: 2px; background: rgba(255,255,255,.06); border-radius: 6px }
+.gg-sidebar .theme button { flex: 1; height: 26px; border: 0; border-radius: 4px; background: none; color: var(--gg-sidebar-text); font: 400 12px var(--gg-font-body); cursor: pointer }
+.gg-sidebar .theme button[aria-pressed="true"] { background: var(--gg-sidebar-2); color: var(--gg-sidebar-text-2) }
+.gg-nav-item svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; opacity: .8 }
+section { padding-top: var(--gg-space-6); scroll-margin-top: 16px }
+section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--gg-space-7) }
+.eyebrow { font: 600 12px var(--gg-font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--gg-accent) }
+.grid { display: grid; gap: var(--gg-space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) }
+.principle h4 { padding-top: 0 }
+.principle p { font-size: 15px; margin: 0 }
+.principle .n { font: 500 13px var(--gg-font-mono); color: var(--gg-accent) }
+/* swatches */
+.swatches { display: grid; gap: var(--gg-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)) }
+.swatch i { display: block; height: 64px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08) }
+.swatch b { display: block; font: 500 14px var(--gg-font-heading); color: var(--gg-heading); margin-top: 6px }
+.swatch code { background: none; padding: 0; font-size: 12px; color: var(--gg-text-2) }
+.swatch span { display: block; font-size: 12px; color: var(--gg-text-2); line-height: 1.45 }
+.ratio { display: flex; height: 40px; border-radius: 6px; overflow: hidden; margin: var(--gg-space-4) 0 var(--gg-space-2) }
+.ratio div { display: grid; place-items: center; font: 500 11px var(--gg-font-mono) }
+/* type specimens */
+.spec { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--gg-space-4); align-items: baseline; padding: var(--gg-space-3) 0; border-bottom: 1px solid var(--gg-hairline) }
+.spec > code { background: none; padding: 0; font-size: 12px; color: var(--gg-text-2); line-height: 1.5 }
+.spec > div { min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 600px) { .spec { grid-template-columns: minmax(0, 1fr); gap: 2px } }
+/* spacing bars */
+.space { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: var(--gg-space-3); align-items: center; font-size: 13px; padding: 3px 0 }
+.space i { display: block; height: 12px; background: var(--gg-accent); border-radius: 2px; max-width: 100% }
+/* example blocks: live demo + generated code */
+.ex { margin: var(--gg-space-4) 0 var(--gg-space-5) }
+.ex .demo { padding: var(--gg-space-5); border: 1px solid var(--gg-hairline); border-bottom: 0; border-radius: 6px 6px 0 0; display: flex; flex-wrap: wrap; gap: var(--gg-space-3); align-items: center; background: var(--gg-bg) }
+.ex .demo.stack { display: block }
+.ex .demo.stack > :last-child { margin-bottom: 0 }
+.ex pre { margin: 0; border-radius: 0 0 6px 6px; max-height: 260px }
+.ex h4 { padding-top: 0 }
+/* do / don't */
+.dodont { display: grid; gap: var(--gg-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) }
+.dodont h4 { display: flex; gap: 8px; align-items: center }
+.dodont ul { padding-left: 1.4em; font-size: 15px }
+.dont li::marker { color: var(--gg-danger) }
+/* layout diagram */
+.layout-demo { display: grid; grid-template-columns: 70px minmax(0, 1fr); height: 180px; border: 1px solid var(--gg-hairline); border-radius: 6px; overflow: hidden; font: 500 11px var(--gg-font-mono); max-width: var(--gg-wide) }
+.layout-demo .s { background: var(--gg-sidebar); color: var(--gg-sidebar-text); padding: 8px }
+.layout-demo .m { display: grid; grid-template-rows: 30px 1fr }
+.layout-demo .t { border-bottom: 1px solid var(--gg-hairline); padding: 8px 12px; color: var(--gg-text-2) }
+.layout-demo .c { margin: 12px auto; width: min(75%, 360px); background: var(--gg-bg-2); padding: 8px; color: var(--gg-text-2) }
+/* Bruno */
+.bruno { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gg-space-6); align-items: center; max-width: var(--gg-wide) }
+@media (max-width: 900px) { .bruno { grid-template-columns: minmax(0, 1fr) } }
+.bruno canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; background: var(--gg-bg-2) }
+.marks { display: flex; gap: var(--gg-space-5); align-items: end; flex-wrap: wrap; margin: var(--gg-space-4) 0 }
+.marks figure { margin: 0; display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--gg-text-2) }
+.marks svg { display: block }
+.contrast td:nth-child(3) { font-variant-numeric: tabular-nums }
+.chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12) }
+</style>
+</head>
+<body class="gg">
+<div class="gg-page">
+  <aside class="gg-sidebar" aria-label="Navigation">
+    <div class="brand"><span id="brand-mark"></span>Green Graphite</div>
+    <div class="gg-side-label">Pages</div>
+    <nav aria-label="Pages">
+      <a class="gg-nav-item" href="personas.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Personas</a>
+      <a class="gg-nav-item" href="styles.html"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2"/><circle cx="17.5" cy="10.5" r="2"/><circle cx="8.5" cy="7.5" r="2"/><path d="M12 22a10 10 0 1 1 10-10c0 2-1.5 3-3.5 3H16a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/></svg>Style sets</a>
+      <a class="gg-nav-item" href="bruno.html"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="13" r="7"/></svg>Bruno</a>
+      <a class="gg-nav-item" href="design-system.html" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Design system</a>
+    </nav>
+    <div class="gg-side-label">On this page</div>
+    <nav aria-label="Sections" id="toc"></nav>
+    <div class="theme" role="group" aria-label="Theme">
+      <button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button>
+    </div>
+  </aside>
+
+  <main class="gg-main">
+  <div class="gg-column">
+
+    <header>
+      <div class="eyebrow">Design system · v1</div>
+      <h1 class="gg-display" style="padding:.2em 0 .3em">Green Graphite</h1>
+      <p class="gg-lead">A quiet, writing-first system for explainer websites: greyscale surfaces, one deep green accent, light headings and generous line height. It comes from the bear_design spec (Red Graphite) with the red swapped for graphite green, and Bruno is its persona.</p>
+      <p>To use it, link <code>green-graphite.css</code>, put <code>class="gg"</code> on <code>&lt;body&gt;</code> and build only from the tokens (<code>--gg-*</code>) and components (<code>.gg-*</code>) below. This page is built the same way.</p>
+    </header>
+
+    <section id="principles">
+      <h2>Principles</h2>
+      <div class="grid">
+        <div class="principle"><span class="n">01</span><h4>One accent, many greys</h4><p>Nearly everything is greyscale. Green marks what matters: links, the primary action, the current item, list bullets. If everything is green, nothing is.</p></div>
+        <div class="principle"><span class="n">02</span><h4>No boxes, no shadows</h4><p>Areas are separated by a change of background or a single 1px hairline. Cards, drop shadows and thick borders are not part of the system.</p></div>
+        <div class="principle"><span class="n">03</span><h4>Typography carries the page</h4><p>Hierarchy comes from size and space, not weight: headings are set at weight 500 on a 1.125 scale. Running text gets 1.75 line height in a 720px column.</p></div>
+        <div class="principle"><span class="n">04</span><h4>Calm and native</h4><p>Motion lasts 120 to 250 ms with ease-out, never bounces and never moves the whole page. Nothing blinks for attention.</p></div>
+        <div class="principle"><span class="n">05</span><h4>Round only where small</h4><p>Only small inline things get rounded corners (tags, code, inputs, buttons). Sections and bands stay square.</p></div>
+        <div class="principle"><span class="n">06</span><h4>Readable for everyone</h4><p>Body text reaches at least 4.5:1 contrast, focus is always visible in green, and light and dark themes are equal citizens.</p></div>
+      </div>
+    </section>
+
+    <section id="color">
+      <h2>Colour</h2>
+      <p>Seven surface and text greys, one accent with a hover and a soft tint, and two status colours that are reserved for feedback. Always use the token, never the hex value, so the dark theme works by itself.</p>
+      <div class="ratio" aria-label="Approximate share of each colour on a page">
+        <div style="flex:62;background:var(--gg-bg);color:var(--gg-text-2);box-shadow:inset 0 0 0 1px var(--gg-hairline)">bg 60%</div>
+        <div style="flex:18;background:var(--gg-bg-2);color:var(--gg-text-2)">bg-2 18%</div>
+        <div style="flex:12;background:var(--gg-sidebar);color:var(--gg-sidebar-text)">graphite 12%</div>
+        <div style="flex:5;background:var(--gg-text);color:var(--gg-bg)">text</div>
+        <div style="flex:3;background:var(--gg-accent);color:var(--gg-on-accent)">3%</div>
+      </div>
+      <p class="gg-meta">Rough share of a typical page: the accent stays a few percent.</p>
+      <h3>Surfaces and lines</h3>
+      <div class="swatches" id="sw-surface"></div>
+      <h3>Text</h3>
+      <div class="swatches" id="sw-text"></div>
+      <h3>Accent</h3>
+      <div class="swatches" id="sw-accent"></div>
+      <h3>Status</h3>
+      <p>Only for messages about state (warning, error). Never use them for decoration, and never use green for "success" in a way that competes with the accent: a success message is a plain tip callout.</p>
+      <div class="swatches" id="sw-status"></div>
+      <div class="gg-callout" style="margin-top:var(--gg-space-5)"><strong>Dark theme</strong>Every token has a dark value (graphite #1D1E1F background, lighter green #7FC3A0 accent). It switches with <code>prefers-color-scheme</code>, or force it with <code>data-theme="dark"</code> or <code>"light"</code> on <code>&lt;html&gt;</code>. Try the switch at the bottom of the sidebar.</div>
+    </section>
+
+    <section id="type">
+      <h2>Typography</h2>
+      <p><b>Figtree</b> for headings and UI labels, <b>Nunito Sans</b> for running text, <b>Roboto Mono</b> for code. All three are open fonts on Google Fonts and stand in for Bear's own Bear Sans and Clarika.</p>
+      <div class="spec"><code>display<br>41 / 1.15 · 500</code><div class="gg-display">Explain one thing well</div></div>
+      <div class="spec"><code>h1<br>32.4 / 1.3 · 500</code><h1 style="padding:0">How a glacier moves</h1></div>
+      <div class="spec"><code>h2<br>25.6 / 1.3 · 500</code><h2 style="padding:0">Ice under pressure</h2></div>
+      <div class="spec"><code>h3<br>20.25 / 1.3 · 500</code><h3 style="padding:0">Basal sliding</h3></div>
+      <div class="spec"><code>h4<br>16 / 1.3 · 600</code><h4 style="padding:0">Measured speeds</h4></div>
+      <div class="spec"><code>lead<br>18 / 1.75 · 400</code><div class="gg-lead">A glacier is a river that flows a few metres a day.</div></div>
+      <div class="spec"><code>body<br>16 / 1.75 · 400</code><div>Meltwater at the base lifts the ice slightly, so it slides over the rock instead of grinding on it. <a href="#type">Links are green</a> and have no underline until hover.</div></div>
+      <div class="spec"><code>meta<br>12 / 1.5 · 400</code><div class="gg-meta">Updated 2 December 2026 · 4 min read</div></div>
+      <div class="spec"><code>mono<br>0.9em</code><div>Use <code>--gg-accent</code> for the one green.</div></div>
+      <h3>Rules</h3>
+      <ul>
+        <li>Headings are never bold (500); only h4 and labels use 600. Don't use more than three heading levels on a page.</li>
+        <li>The scale is 1.125 (a major second): every step is 1.125² of the one below. Don't invent sizes in between.</li>
+        <li>Text column at most <code>720px</code> (about 70 characters). Wider content (tables, figures, examples) may go to <code>960px</code>.</li>
+        <li>Sentence case everywhere, including buttons and headings. No all-caps except tiny labels (11 to 12px, letter-spacing 0.08em).</li>
+      </ul>
+    </section>
+
+    <section id="space">
+      <h2>Space, shape and layout</h2>
+      <h3>Spacing scale</h3>
+      <p>A 4px base. Use the tokens <code>--gg-space-1</code> to <code>--gg-space-8</code>; between paragraphs use 1em, between sections 48 to 64px.</p>
+      <div id="spaces"></div>
+      <h3>Corners and lines</h3>
+      <div class="gg-table-wrap"><table class="gg-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>--gg-radius-s</code></td><td>4px</td><td>Code, inputs, checkboxes (3px), pre blocks</td></tr>
+          <tr><td><code>--gg-radius-m</code></td><td>6px</td><td>Buttons, callouts, sidebar rows</td></tr>
+          <tr><td><code>--gg-radius-pill</code></td><td>999px</td><td>Hashtag tags only</td></tr>
+          <tr><td>none</td><td>0</td><td>Sections, bands, the sidebar, images in the column</td></tr>
+          <tr><td><code>--gg-hairline</code></td><td>1px</td><td>The only kind of divider. Never 2px or more, never dashed.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Page layout</h3>
+      <p>A dark graphite sidebar (248px) on the left holds navigation; the main area holds a centred column. There is no global top bar: a 52px toolbar belongs to the content it controls. Below 860px the sidebar moves above the content.</p>
+      <div class="layout-demo" aria-hidden="true">
+        <div class="s">sidebar<br>248px<br>#2E3235</div>
+        <div class="m"><div class="t">toolbar 52px · hairline below</div><div class="c">column 720px, centred<br>bg-2 band = section</div></div>
+      </div>
+      <h3>Elevation</h3>
+      <p>None. The only shadow allowed is on floating things that cover content (menus, popovers, dialogs): <code>0 8px 24px rgba(0,0,0,.12)</code> plus a hairline.</p>
+    </section>
+
+    <section id="components">
+      <h2>Components</h2>
+      <p>Each example below is live; the code under it is taken from the example itself.</p>
+
+      <div class="ex"><h4>Buttons</h4><p>One primary button per view. Secondary for alternatives, ghost for low-weight actions in toolbars and lists.</p>
+        <div class="demo">
+          <button class="gg-btn gg-btn--primary">Save article</button>
+          <button class="gg-btn gg-btn--secondary">Preview</button>
+          <button class="gg-btn gg-btn--ghost">Cancel</button>
+          <button class="gg-btn gg-btn--secondary gg-btn--small">Small</button>
+          <button class="gg-btn gg-btn--primary" disabled>Disabled</button>
+        </div></div>
+
+      <div class="ex"><h4>Form fields</h4><p>Label above the field, help text below. Focus shows a green border and a soft green ring.</p>
+        <div class="demo stack">
+          <div class="gg-field" style="margin-bottom:16px">
+            <label for="f1">Title</label>
+            <input class="gg-input" id="f1" placeholder="How a glacier moves">
+            <span class="gg-help">Shown in the browser tab and in search results.</span>
+          </div>
+          <div class="gg-field gg-field--error">
+            <label for="f2">Slug</label>
+            <input class="gg-input" id="f2" value="how a glacier">
+            <span class="gg-help">Use lowercase letters and hyphens only.</span>
+          </div>
+        </div></div>
+
+      <div class="ex"><h4>Checkboxes</h4><p>Bear-style to-dos: a checked item fades and gets struck through.</p>
+        <div class="demo stack">
+          <label class="gg-check"><input type="checkbox" checked><span>Write the outline</span></label><br>
+          <label class="gg-check"><input type="checkbox"><span>Record the walk cycle</span></label>
+        </div></div>
+
+      <div class="ex"><h4>Tags</h4><p>Pill-shaped hashtags in light grey; the current or selected tag uses the accent tint.</p>
+        <div class="demo">
+          <span class="gg-tag">glaciers</span><span class="gg-tag">physics</span><span class="gg-tag gg-tag--accent">explainer</span>
+        </div></div>
+
+      <div class="ex"><h4>Callouts</h4><p>Pale tint, hairline, 3px coloured bar on the left. Note is neutral; tip uses the accent; warning and danger use the status colours.</p>
+        <div class="demo stack">
+          <div class="gg-callout"><strong>Note</strong>Glaciers move faster in summer, when there is more meltwater.</div>
+          <div class="gg-callout gg-callout--tip"><strong>Tip</strong>Start with one picture and one sentence; add detail only when asked.</div>
+          <div class="gg-callout gg-callout--warning"><strong>Warning</strong>Speeds in this table are averages over ten years.</div>
+          <div class="gg-callout gg-callout--danger"><strong>Error</strong>The data file could not be loaded.</div>
+        </div></div>
+
+      <div class="ex"><h4>Quotes, lists and code</h4><p>Quote bar and list bullets are the only decorative uses of green.</p>
+        <div class="demo stack">
+          <blockquote>The ice does not care about our maps.</blockquote>
+          <ul><li>Accumulation zone</li><li>Ablation zone</li></ul>
+          <ol><li>Snow falls</li><li>Snow turns to firn</li></ol>
+          <pre><code>.gg a { color: var(--gg-accent) }</code></pre>
+        </div></div>
+
+      <div class="ex"><h4>Table</h4><p>Hairline frame and vertical dividers, grey header, every second row on bg-2. Numbers right-aligned with tabular figures.</p>
+        <div class="demo stack">
+          <div class="gg-table-wrap"><table class="gg-table">
+            <thead><tr><th>Glacier</th><th>Country</th><th class="num">Speed (m/day)</th></tr></thead>
+            <tbody>
+              <tr><td>Aletsch</td><td>Switzerland</td><td class="num">0.5</td></tr>
+              <tr><td>Jakobshavn</td><td>Greenland</td><td class="num">45.0</td></tr>
+              <tr><td>Pasterze</td><td>Austria</td><td class="num">0.3</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+
+      <div class="ex"><h4>List rows</h4><p>The note-list pattern: hairlines between rows, the selected row on bg-2 with a 3px green ribbon.</p>
+        <div class="demo stack">
+          <div class="gg-rows" role="listbox" aria-label="Articles">
+            <div class="gg-row" role="option" aria-selected="true"><b>How a glacier moves</b><span>Meltwater at the base lifts the ice slightly…</span></div>
+            <div class="gg-row" role="option" aria-selected="false"><b>Why snow is white</b><span>Every crystal scatters all colours of light…</span></div>
+          </div>
+        </div></div>
+
+      <div class="ex"><h4>Toolbar and icon buttons</h4><p>52px, hairline below, title in Figtree 16. Icons are 20px with a 1.5px stroke (Lucide style) in <code>currentColor</code>.</p>
+        <div class="demo stack" style="padding:0">
+          <div class="gg-toolbar">How a glacier moves<span class="gg-spacer"></span>
+            <button class="gg-icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            <button class="gg-icon-btn" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 13v6h14v-6"/></svg></button>
+          </div>
+        </div></div>
+
+      <div class="ex"><h4>Section band</h4><p>To set a section apart, change its background to bg-2. No border, no shadow, no rounded corners.</p>
+        <div class="demo stack" style="padding:0">
+          <div class="gg-band"><h3 style="padding-top:0">In short</h3><p style="margin:0">Glaciers flow because ice deforms under its own weight and slides on meltwater.</p></div>
+        </div></div>
+    </section>
+
+    <section id="bruno">
+      <h2>Bruno and imagery</h2>
+      <div class="bruno">
+        <canvas id="walk" aria-label="Bruno walking with a trekking pole"></canvas>
+        <div>
+          <p>Bruno is the persona of the system: a light grey bear with a graphite face, made from about thirty primitives so he can be rebuilt in Blender or three.js. He appears in heroes, empty states and explainer videos.</p>
+          <ul>
+            <li>Body in light greys, eyes and lines in graphite <code>#2E3235</code>.</li>
+            <li>Green only on the scarf (and the backpack strap), never on the body.</li>
+            <li>No headband, no helmet: the round ears are his silhouette.</li>
+            <li>Shown on white or bg-2 with a soft contact shadow, never on a coloured background.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Logo and app icon</h3>
+      <div class="marks" id="marks"></div>
+      <ul>
+        <li>Clear space around the round logo: at least one ear width (8% of the logo) on every side.</li>
+        <li>Minimum size: 24px for the round logo, 29px for the app icon (the smallest iOS size).</li>
+        <li>Don't recolour, outline, rotate or put the logo on a photo. On dark backgrounds use it as it is.</li>
+      </ul>
+      <h3>Illustrations and photos</h3>
+      <p>Diagrams use 1px graphite lines and grey fills with one green highlight, the same as the page. Photos are full column width, square corners, with a caption in meta style below.</p>
+    </section>
+
+    <section id="motion">
+      <h2>Motion and icons</h2>
+      <div class="gg-table-wrap"><table class="gg-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>--gg-fast</code></td><td>120ms</td><td>Hover and pressed colours</td></tr>
+          <tr><td><code>--gg-base</code></td><td>220ms</td><td>Opening menus, panels, callouts that appear</td></tr>
+          <tr><td><code>--gg-ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>All motion: ease-out, no overshoot</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:1em">Animate opacity and small translations (up to 8px), never layout. Respect <code>prefers-reduced-motion</code> (the stylesheet turns transitions off). In explainer videos Bruno moves at the same calm pace: a step takes 0.55 s.</p>
+      <p>Icons: <a href="https://lucide.dev">Lucide</a> (or Phosphor Light), 16px in the sidebar and 20px in toolbars, 1.5px stroke, <code>currentColor</code>, secondary grey until hovered. Never filled, never two-coloured.</p>
+    </section>
+
+    <section id="a11y">
+      <h2>Accessibility</h2>
+      <p>Measured contrast of the token pairs (WCAG 2.2: 4.5:1 for text, 3:1 for large text and UI).</p>
+      <div class="gg-table-wrap"><table class="gg-table contrast">
+        <thead><tr><th>Foreground</th><th>Background</th><th class="num">Ratio</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><i class="chip" style="background:#2F6B4F"></i>accent #2F6B4F</td><td>bg #FFFFFF</td><td class="num">6.29</td><td>Links, buttons ✓</td></tr>
+          <tr><td><i class="chip" style="background:#2F6B4F"></i>accent #2F6B4F</td><td>bg-2 #F3F5F7</td><td class="num">5.76</td><td>Links in bands ✓</td></tr>
+          <tr><td><i class="chip" style="background:#2F6B4F"></i>accent #2F6B4F</td><td>accent-soft #E3EFE8</td><td class="num">5.33</td><td>Tip callout, tags ✓</td></tr>
+          <tr><td><i class="chip" style="background:#444"></i>text #444444</td><td>bg #FFFFFF</td><td class="num">9.74</td><td>Body ✓</td></tr>
+          <tr><td><i class="chip" style="background:#6B6F73"></i>text-2 #6B6F73</td><td>bg-2 #F3F5F7</td><td class="num">4.63</td><td>Meta in bands ✓</td></tr>
+          <tr><td><i class="chip" style="background:#888"></i>#888888 (Bear grey)</td><td>bg #FFFFFF</td><td class="num">3.54</td><td>Too light for text: only for 3D fills and icons ✗</td></tr>
+          <tr><td><i class="chip" style="background:#D1D1D1"></i>sidebar text #D1D1D1</td><td>sidebar #2E3235</td><td class="num">8.47</td><td>Navigation ✓</td></tr>
+          <tr><td><i class="chip" style="background:#7FC3A0"></i>dark accent #7FC3A0</td><td>dark bg #1D1E1F</td><td class="num">8.12</td><td>Links in dark ✓</td></tr>
+          <tr><td><i class="chip" style="background:#CFD0D0"></i>dark text #CFD0D0</td><td>dark bg #1D1E1F</td><td class="num">10.8</td><td>Body in dark ✓</td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-top:1em">
+        <li>Every interactive element shows <code>:focus-visible</code> as a 2px green outline with 2px offset. Don't remove it.</li>
+        <li>Never use colour alone: an error field also has a message, the selected row also has <code>aria-selected</code>.</li>
+        <li>Click targets at least 32px high (buttons are 36px), sidebar rows 32px.</li>
+      </ul>
+    </section>
+
+    <section id="dodont">
+      <h2>Do and don't</h2>
+      <div class="dodont">
+        <div><h4>Do</h4><ul>
+          <li>Use one primary button per screen.</li>
+          <li>Separate with whitespace first, bg-2 second, a hairline third.</li>
+          <li>Keep text in the 720px column, even on wide screens.</li>
+          <li>Use tokens for every colour, size and duration.</li>
+          <li>Let Bruno point at the content, not compete with it.</li>
+        </ul></div>
+        <div class="dont"><h4>Don't</h4><ul>
+          <li>Add cards with shadows or thick borders.</li>
+          <li>Set headings in bold or in all caps.</li>
+          <li>Introduce a second accent colour or gradients.</li>
+          <li>Underline links at rest or colour plain text green.</li>
+          <li>Use bouncing, spring or page-transition animations.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Starter page</h2>
+      <p>Copy this to start a new page that follows the system. It includes the fonts, the stylesheet and the sidebar layout.</p>
+      <pre><code id="starter"></code></pre>
+      <p class="gg-meta">Files: <a href="green-graphite.css">green-graphite.css</a> (tokens and components) · this page as the reference.</p>
+    </section>
+
+  </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js"></script>
+<script src="bruno.js"></script>
+<script src="livereload.js"></script>
+<script>
+(function () {
+  const K = window.PersonaKit, B = window.Bruno;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  // theme switch: auto follows the OS, light / dark force a theme (remembered per viewer)
+  const root = document.documentElement, btns = document.querySelectorAll(".theme button");
+  function setTheme(t) {
+    if (t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+    try { localStorage.setItem("gg-theme", t); } catch (e) {}
+    swatches();
+  }
+  btns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
+
+  // swatches read the live token values, so they follow the theme
+  const SW = {
+    "sw-surface": [["--gg-bg", "Page background"], ["--gg-bg-2", "Bands, code, selected row"], ["--gg-bg-3", "Tags, table header"], ["--gg-sidebar", "Sidebar"], ["--gg-hairline", "Dividers, field borders"]],
+    "sw-text": [["--gg-heading", "Headings, strong"], ["--gg-text", "Running text"], ["--gg-text-2", "Captions, meta"], ["--gg-text-3", "Placeholder, disabled only"]],
+    "sw-accent": [["--gg-accent", "Links, primary, focus"], ["--gg-accent-hover", "Hover and pressed"], ["--gg-accent-soft", "Tip, selected tag"], ["--gg-selection", "Text selection"]],
+    "sw-status": [["--gg-warning", "Warning text and bar"], ["--gg-warning-soft", "Warning background"], ["--gg-danger", "Error text and bar"], ["--gg-danger-soft", "Error background"]]
+  };
+  function swatches() {
+    const cs = getComputedStyle(root);
+    for (const id in SW) document.getElementById(id).innerHTML = SW[id].map(([t, use]) =>
+      '<div class="swatch"><i style="background:var(' + t + ')"></i><b>' + t.replace("--gg-", "") + "</b><code>" + cs.getPropertyValue(t).trim() + "</code><span>" + use + "</span></div>").join("");
+  }
+  let saved = "auto";
+  try { saved = localStorage.getItem("gg-theme") || "auto"; } catch (e) {}
+  setTheme(saved);
+
+  // table of contents from the section headings
+  document.getElementById("toc").innerHTML = [...document.querySelectorAll("main section")].map((s) =>
+    '<a class="gg-nav-item" href="#' + s.id + '">' + s.querySelector("h2").textContent + "</a>").join("");
+
+  // spacing bars
+  document.getElementById("spaces").innerHTML = [4, 8, 12, 16, 24, 32, 48, 64].map((px, i) =>
+    '<div class="space"><code>space-' + (i + 1) + " · " + px + '</code><i style="width:' + px * 3 + 'px"></i></div>').join("");
+
+  // code under each example comes from the live markup
+  document.querySelectorAll(".ex .demo").forEach((d) => {
+    const lines = d.innerHTML.replace(/^\s*\n/, "").replace(/\s+$/, "").split("\n");
+    const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
+    const pre = document.createElement("pre");
+    pre.innerHTML = "<code>" + esc(lines.map((l) => l.slice(indent)).join("\n")) + "</code>";
+    d.after(pre);
+  });
+
+  document.getElementById("starter").innerHTML = esc([
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <title>Page title</title>',
+    '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">',
+    '  <link rel="stylesheet" href="green-graphite.css">',
+    '</head>',
+    '<body class="gg">',
+    '  <div class="gg-page">',
+    '    <aside class="gg-sidebar">',
+    '      <div class="gg-side-label">Topics</div>',
+    '      <a class="gg-nav-item" href="#" aria-current="page">Glaciers</a>',
+    '      <a class="gg-nav-item" href="#">Snow</a>',
+    '    </aside>',
+    '    <main class="gg-main">',
+    '      <article class="gg-column">',
+    '        <h1>How a glacier moves</h1>',
+    '        <p class="gg-lead">A glacier is a river that flows a few metres a day.</p>',
+    '        <p>Running text with a <a href="#">link</a>.</p>',
+    '        <div class="gg-callout gg-callout--tip"><strong>Tip</strong>One idea per section.</div>',
+    '        <button class="gg-btn gg-btn--primary">Continue</button>',
+    '      </article>',
+    '    </main>',
+    '  </div>',
+    '</body>',
+    '</html>'
+  ].join("\n"));
+
+  // Bruno: brand mark, logo set and the walking model
+  const S = B.STYLE, P = B.PERSONA;
+  document.getElementById("brand-mark").innerHTML = K.logo(P.id, S, B.MARK);
+  document.getElementById("marks").innerHTML =
+    "<figure>" + K.logo(P.id, S, B.MARK).replace("<svg", '<svg width="96" height="96"') + "<figcaption>Round logo</figcaption></figure>" +
+    "<figure>" + K.appIcon(P.id, S, true, B.MARK).replace("<svg", '<svg width="96" height="96"') + "<figcaption>App icon</figcaption></figure>" +
+    "<figure>" + K.logo(P.id, S, B.MARK).replace("<svg", '<svg width="24" height="24"') + "<figcaption>24 px min.</figcaption></figure>";
+  const walk = K.mountViewer(document.getElementById("walk"), { rot: 1.15, animate: (r, t) => P.walk(r, t) });
+  walk.set(S, P);
+})();
+</script>
+</body>
+</html>
