@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/bruno-hero.png" width="280" alt="Bruno, the mountain bear, with backpack and trekking pole"></p>
+<p align="center"><img src="docs/images/bruno-walk.gif" width="300" alt="Bruno, the mountain bear, walking with backpack and trekking pole"></p>
 
 <p align="center">
   <img src="docs/images/bruno-logo.svg" width="120" alt="Bruno round logo">
@@ -11,8 +11,6 @@
 <p align="center">A standard 3D persona plus a matching design system for explainer websites and videos.</p>
 
 Personas are built only from three.js primitives (spheres, boxes, cylinders, cones, rings), so they can be rebuilt in Blender for film work. The chosen persona is **Bruno**, a mountain bear, in the **Green Graphite** style: greyscale with one deep green accent, derived from the bear_design spec.
-
-<p align="center"><img src="docs/images/bruno-walk.png" width="560" alt="Bruno walking with a trekking pole"></p>
 
 ## Pages
 
