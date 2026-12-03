@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno's voice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="../green-graphite.css">
+<style>
+.wrap { max-width: var(--gg-wide); margin: 0 auto; padding: var(--gg-space-6) 16px var(--gg-space-8) }
+.back { font-size: 14px }
+.voice { padding: var(--gg-space-5) 0; border-top: 1px solid var(--gg-hairline) }
+.voice h3 { padding-top: 0 }
+.langs { display: grid; gap: var(--gg-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) }
+.lang b { display: block; font: 600 12px var(--gg-font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--gg-text-2); margin-bottom: 4px }
+.clip { margin-bottom: var(--gg-space-2) }
+.clip span { display: block; font-size: 13px; color: var(--gg-text-2); line-height: 1.4; margin-bottom: 2px }
+audio { width: 100%; height: 36px }
+.refs { display: grid; gap: var(--gg-space-3) }
+.ref { background: var(--gg-bg-2); padding: var(--gg-space-3) var(--gg-space-4) }
+#refs-long .ref { margin-bottom: var(--gg-space-3) }
+#refs-long .ref b { display: block; font: 500 15px var(--gg-font-heading); color: var(--gg-heading) }
+</style>
+</head>
+<body class="gg">
+<div class="wrap">
+  <a class="back" href="../design-system.html">← Design system</a>
+  <h1 class="gg-display" style="padding:.3em 0 .2em">Bruno's voice</h1>
+  <p class="gg-lead">Listening test: the same two lines in German, English and French, from today's macOS voices and from local AI models. Everything is rendered on this Mac.</p>
+
+  <h2>Real video script</h2>
+  <p id="video-title" class="gg-meta"></p>
+  <div class="langs" id="video"></div>
+
+  <h2>Long references</h2>
+  <p>About 20 seconds each, same Bruno description, one per seed. Pick one per language to clone from. Pitch = median voice pitch; range = how much the melody moves.</p>
+  <div class="langs" id="refs-long"></div>
+
+  <h2>Reference clip</h2>
+  <p>The Bruno voice is designed once from a text description (Qwen3-TTS VoiceDesign), and that clip is then used to clone the voice in all three languages.</p>
+  <div class="refs" id="refs"><p class="gg-meta">No reference clips yet.</p></div>
+
+  <h2>Voices</h2>
+  <div id="voices"></div>
+</div>
+<script src="../livereload.js"></script>
+<script>
+(async function () {
+  const NAMES = { de: "Deutsch", en: "English", fr: "Français" };
+  const idx = await (await fetch("samples/index.json", { cache: "no-store" })).json();
+  const v = Date.now();
+  document.getElementById("voices").innerHTML = Object.entries(idx.voices).map(([key, label]) =>
+    '<div class="voice"><h3>' + label + '</h3><div class="langs">' +
+    Object.entries(idx.lines).filter(([lang]) => !(idx.voice_langs || {})[key] || idx.voice_langs[key].includes(lang)).map(([lang, lines]) => '<div class="lang"><b>' + NAMES[lang] + "</b>" +
+      Object.entries(lines).map(([name, text]) =>
+        '<div class="clip"><span>' + text + '</span><audio controls preload="none" src="samples/' + key + "/" + lang + "-" + name + ".mp3?v=" + v + '"></audio></div>').join("") +
+      "</div>").join("") + "</div></div>").join("");
+  if (idx.video) {
+    document.getElementById("video-title").textContent = idx.video.title + ". Each line is rendered on its own and joined with a short pause, like the clips of a video.";
+    document.getElementById("video").innerHTML = Object.entries(idx.video.script).map(([lang, lines]) =>
+      '<div class="lang"><b>' + NAMES[lang] + "</b>" + Object.entries(idx.video.voices).map(([key, label]) =>
+        '<div class="ref"><b>' + label + '</b><audio controls preload="none" src="samples/video/' + key + "-" + lang + ".mp3?v=" + v + '"></audio></div>').join("") +
+      '<details><summary class="gg-meta">Script</summary><ol>' + lines.map((l) => "<li>" + l + "</li>").join("") + "</ol></details></div>").join("");
+  }
+  if (idx.refs_long)document.getElementById("refs-long").innerHTML = ["de", "en"].map((lang) =>
+    '<div class="lang"><b>' + NAMES[lang] + "</b>" + idx.refs_long.filter((r) => r.file.includes("/" + lang + "-")).map((r) =>
+      '<div class="ref"><b>' + r.label + (r.note ? ' <span class="gg-meta">' + r.note + "</span>" : "") + '</b><audio controls preload="none" src="' + r.file + "?v=" + v + '"></audio></div>').join("") + "</div>").join("");
+  if (idx.refs && idx.refs.length) document.getElementById("refs").innerHTML = idx.refs.map((r) =>
+    '<div class="ref"><b>' + r.label + '</b><audio controls preload="none" src="' + r.file + "?v=" + v + '"></audio><span class="gg-meta">' + r.text + "</span></div>").join("");
+})();
+</script>
+</body>
+</html>

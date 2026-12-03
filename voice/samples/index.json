@@ -1,0 +1,169 @@
+{
+  "lines": {
+    "de": {
+      "intro": "Hallo, ich bin Bruno, der Bergbär. Lass uns diesen Pfad gemeinsam gehen, Schritt für Schritt.",
+      "excited": "Wow, schau mal, ein Gipfel! Von hier oben sieht man, wie alles zusammenhängt."
+    },
+    "en": {
+      "intro": "Hi, I'm Bruno, the mountain bear. Let's climb this trail together, one step at a time.",
+      "excited": "Wow, look, a summit! From up here you can see how everything fits together."
+    },
+    "fr": {
+      "intro": "Salut, je suis Bruno, l'ours des montagnes. Grimpons ce sentier ensemble, pas à pas.",
+      "excited": "Waouh, regarde, un sommet ! D'ici, on voit comment tout s'assemble."
+    }
+  },
+  "voices": {
+    "clone-long-de4": "★ Clone of DE long seed 4 (temperature 0.6)",
+    "clone-long-en4": "★ Clone of EN long seed 4 (temperature 0.6)",
+    "clone-long-en1": "★ Clone of EN long seed 1 (temperature 0.6)",
+    "qwen3-ref1": "★ Reference 1 cloned, temperature 0.9 (default)",
+    "clone-ref1-t06": "★ Reference 1 cloned, temperature 0.6",
+    "clone-ref1-t03": "★ Reference 1 cloned, temperature 0.3 (calmest)",
+    "mac-standard": "macOS standard (Samantha / Anna / Thomas, as in cardxchange)",
+    "mac-rocko": "macOS Rocko (male, same voice in all three)",
+    "qwen3-ref2": "Qwen3-TTS 1.7B, cloned from reference 2",
+    "qwen3-ref3": "Qwen3-TTS 1.7B, cloned from reference 3",
+    "design-seed1": "VoiceDesign direct, seed 1: voice drifts from line to line",
+    "design-seed2": "VoiceDesign direct, seed 2: voice drifts from line to line",
+    "design-seed3": "VoiceDesign direct, seed 3: voice drifts from line to line"
+  },
+  "refs": [
+    {
+      "label": "★ Reference 1 (chosen)",
+      "file": "samples/ref/ref1.mp3",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Ich wandere gern über die Berge, und heute erkläre ich dir Schritt für Schritt, wie alles zusammenhängt."
+    },
+    {
+      "label": "Reference 2",
+      "file": "samples/ref/ref2.mp3",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Ich wandere gern über die Berge, und heute erkläre ich dir Schritt für Schritt, wie alles zusammenhängt."
+    },
+    {
+      "label": "Reference 3",
+      "file": "samples/ref/ref3.mp3",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Ich wandere gern über die Berge, und heute erkläre ich dir Schritt für Schritt, wie alles zusammenhängt."
+    }
+  ],
+  "ref_instruct": "A warm, friendly, calm adult male voice with a slightly low, soft and slightly husky timbre, like a kind cartoon mountain bear. Relaxed, steady pace, a gentle smile in the voice, very clear articulation.",
+  "refs_long": [
+    {
+      "label": "DE long, seed 1",
+      "file": "samples/ref-long/de-seed1.mp3",
+      "wav": "voice/ref-long/de-seed1.wav",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Heute nehme ich dich mit auf eine kleine Wanderung. Siehst du den Pfad dort oben? Er sieht steil aus, aber keine Sorge: Wir gehen ganz in Ruhe, Schritt für Schritt. Und wenn wir oben sind, wirst du staunen, wie klar plötzlich alles aussieht. Also, schnapp dir deinen Rucksack. Los geht's!",
+      "note": "124 Hz · range 68"
+    },
+    {
+      "label": "DE long, seed 2",
+      "file": "samples/ref-long/de-seed2.mp3",
+      "wav": "voice/ref-long/de-seed2.wav",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Heute nehme ich dich mit auf eine kleine Wanderung. Siehst du den Pfad dort oben? Er sieht steil aus, aber keine Sorge: Wir gehen ganz in Ruhe, Schritt für Schritt. Und wenn wir oben sind, wirst du staunen, wie klar plötzlich alles aussieht. Also, schnapp dir deinen Rucksack. Los geht's!",
+      "note": "115 Hz · range 42"
+    },
+    {
+      "label": "DE long, seed 3",
+      "file": "samples/ref-long/de-seed3.mp3",
+      "wav": "voice/ref-long/de-seed3.wav",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Heute nehme ich dich mit auf eine kleine Wanderung. Siehst du den Pfad dort oben? Er sieht steil aus, aber keine Sorge: Wir gehen ganz in Ruhe, Schritt für Schritt. Und wenn wir oben sind, wirst du staunen, wie klar plötzlich alles aussieht. Also, schnapp dir deinen Rucksack. Los geht's!",
+      "note": "98 Hz · range 32"
+    },
+    {
+      "label": "DE long, seed 4",
+      "file": "samples/ref-long/de-seed4.mp3",
+      "wav": "voice/ref-long/de-seed4.wav",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Heute nehme ich dich mit auf eine kleine Wanderung. Siehst du den Pfad dort oben? Er sieht steil aus, aber keine Sorge: Wir gehen ganz in Ruhe, Schritt für Schritt. Und wenn wir oben sind, wirst du staunen, wie klar plötzlich alles aussieht. Also, schnapp dir deinen Rucksack. Los geht's!",
+      "note": "115 Hz · range 67"
+    },
+    {
+      "label": "DE long, seed 5",
+      "file": "samples/ref-long/de-seed5.mp3",
+      "wav": "voice/ref-long/de-seed5.wav",
+      "text": "Hallo, ich bin Bruno, der Bergbär. Heute nehme ich dich mit auf eine kleine Wanderung. Siehst du den Pfad dort oben? Er sieht steil aus, aber keine Sorge: Wir gehen ganz in Ruhe, Schritt für Schritt. Und wenn wir oben sind, wirst du staunen, wie klar plötzlich alles aussieht. Also, schnapp dir deinen Rucksack. Los geht's!",
+      "note": "99 Hz · range 49"
+    },
+    {
+      "label": "EN long, seed 1",
+      "file": "samples/ref-long/en-seed1.mp3",
+      "wav": "voice/ref-long/en-seed1.wav",
+      "text": "Hi, I'm Bruno, the mountain bear. Today I'm taking you on a little hike. Do you see the trail up there? It looks steep, but don't worry: we'll take it easy, one step at a time. And when we reach the top, you'll be amazed how clear everything suddenly looks. So grab your backpack. Let's go!",
+      "note": "105 Hz · range 52"
+    },
+    {
+      "label": "EN long, seed 2",
+      "file": "samples/ref-long/en-seed2.mp3",
+      "wav": "voice/ref-long/en-seed2.wav",
+      "text": "Hi, I'm Bruno, the mountain bear. Today I'm taking you on a little hike. Do you see the trail up there? It looks steep, but don't worry: we'll take it easy, one step at a time. And when we reach the top, you'll be amazed how clear everything suddenly looks. So grab your backpack. Let's go!",
+      "note": "180 Hz · range 130 (high)"
+    },
+    {
+      "label": "EN long, seed 3",
+      "file": "samples/ref-long/en-seed3.mp3",
+      "wav": "voice/ref-long/en-seed3.wav",
+      "text": "Hi, I'm Bruno, the mountain bear. Today I'm taking you on a little hike. Do you see the trail up there? It looks steep, but don't worry: we'll take it easy, one step at a time. And when we reach the top, you'll be amazed how clear everything suddenly looks. So grab your backpack. Let's go!",
+      "note": "121 Hz · range 54"
+    },
+    {
+      "label": "EN long, seed 4",
+      "file": "samples/ref-long/en-seed4.mp3",
+      "wav": "voice/ref-long/en-seed4.wav",
+      "text": "Hi, I'm Bruno, the mountain bear. Today I'm taking you on a little hike. Do you see the trail up there? It looks steep, but don't worry: we'll take it easy, one step at a time. And when we reach the top, you'll be amazed how clear everything suddenly looks. So grab your backpack. Let's go!",
+      "note": "119 Hz · range 72"
+    },
+    {
+      "label": "EN long, seed 5",
+      "file": "samples/ref-long/en-seed5.mp3",
+      "wav": "voice/ref-long/en-seed5.wav",
+      "text": "Hi, I'm Bruno, the mountain bear. Today I'm taking you on a little hike. Do you see the trail up there? It looks steep, but don't worry: we'll take it easy, one step at a time. And when we reach the top, you'll be amazed how clear everything suddenly looks. So grab your backpack. Let's go!",
+      "note": "150 Hz · range 105 (high)"
+    }
+  ],
+  "voice_langs": {
+    "clone-long-en1": [
+      "en"
+    ],
+    "clone-long-en4": [
+      "en"
+    ],
+    "clone-long-de4": [
+      "de"
+    ]
+  },
+  "video": {
+    "title": "cardXchange: card exchange video, parts 1–4",
+    "script": {
+      "de": [
+        "Anna möchte Ben ihre Karte geben. In den Einstellungen wählt sie, welche Felder ihres Kontakts auf die Karte kommen.",
+        "Meine Karte zeigen zeigt genau, was Ben bekommt. Code zeigen erzeugt einen QR-Code für eine Person. Er gilt vierundzwanzig Stunden.",
+        "Ben scannt den Code mit der Kamera seines iPhones.",
+        "Auf Bens iPhone zeigt cardXchange Annas Karte. Ben fügt sie als neuen Kontakt hinzu.",
+        "Dann fragt cardXchange, ob Bens eigene Karte an Anna zurückgeht. Er sieht seine Karte und tippt auf Senden.",
+        "Anna ist jetzt in Bens Kontakten. Ihre Karte zeigt den cardXchange-Link in beide Richtungen.",
+        "Zurück auf Annas iPhone: Bens Karte ist zurückgekommen. Sie wartet oben in ihrer Liste.",
+        "Anna tippt darauf und fügt Ben als neuen Kontakt hinzu.",
+        "Ab jetzt bekommt jeder die Änderungen an der Karte des anderen.",
+        "Später ändert Anna ihre Telefonnummer und ihren Job. Bens iPhone zeigt eine Kartenaktualisierung.",
+        "Jeder alte Wert ist durchgestrichen, der neue steht darunter. Ben hakt die Änderungen an, die in seinen Kontakt kommen.",
+        "Kontakt aktualisieren schreibt sie. Nichts ändert sich ohne Bens Entscheidung."
+      ],
+      "en": [
+        "Anna wants to give Ben her card. In the settings, she chooses which fields of her contact go on the card.",
+        "Show My Card shows exactly what Ben gets. Show Code makes a QR code for one person. It is valid for twenty-four hours.",
+        "Ben scans the code with the camera of his iPhone.",
+        "On Ben's iPhone, cardXchange shows Anna's card. Ben adds it as a new contact.",
+        "Then cardXchange asks whether Ben's own card goes back to Anna. He sees his card, and taps Send.",
+        "Anna is now in Ben's contacts. Her card shows the cardXchange link in both directions.",
+        "Back on Anna's iPhone, Ben's card came back. It waits at the top of her list.",
+        "Anna taps it, and adds Ben as a new contact.",
+        "From now on, each of them gets the changes of the other's card.",
+        "Later, Anna changes her phone number and her job. Ben's iPhone shows a card update.",
+        "Each old value is crossed out, with the new value below it. Ben checks the changes that go into his contact.",
+        "Update Contact writes them. Nothing changes without Ben's choice."
+      ]
+    },
+    "voices": {
+      "bruno": "Bruno (clone of long seed 4)",
+      "mac": "macOS today (Anna / Samantha)"
+    }
+  }
+}

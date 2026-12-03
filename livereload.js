@@ -1,7 +1,9 @@
 /* Local live reload: on localhost, poll the page and its shared files once a second and reload when one changes. */
 (function () {
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-  const files = [location.pathname, "common.js", "common.css", "bruno.js", "green-graphite.css", "livereload.js"];
+  // shared files live next to this script, so pages in subfolders (voice/) watch the same files
+  const base = document.currentScript.src;
+  const files = [location.pathname].concat(["common.js", "common.css", "bruno.js", "green-graphite.css", "livereload.js"].map((f) => new URL(f, base).pathname));
   const seen = {};
   async function check() {
     for (const f of files) {

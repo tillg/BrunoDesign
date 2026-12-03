@@ -38,6 +38,16 @@ The Green Graphite design system: principles, colour tokens for light and dark, 
 
 ![Design system page](docs/images/design-system.png)
 
+## Voice
+
+Bruno speaks German and English, rendered locally with Qwen3-TTS (mlx-audio), cloned from the chosen references in `voice/ref-long/`. Use it like `say -o`:
+
+```sh
+voice/say.py -l de -o clip.wav "Hallo, ich bin Bruno."
+```
+
+Listening tests: `voice/index.html`. Research: `docs/voice-research.md`.
+
 ## Files
 
 - `common.js`, `common.css`: persona kit, styles, personas, shared page chrome
