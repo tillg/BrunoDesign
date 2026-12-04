@@ -17,7 +17,7 @@
 .hint { font-size: 13px; color: var(--muted) }
 .btns { display: flex; gap: 8px; flex-wrap: wrap }
 .id { padding: 22px; display: grid; gap: 18px; align-content: start }
-.id h3, .sec h3 { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 10px }
+.id h3, .sec h3, .voice h3 { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 10px }
 .marks { display: flex; gap: 18px; align-items: end; flex-wrap: wrap }
 .marks figure { margin: 0; display: grid; gap: 6px; justify-items: center }
 .marks figcaption { font-size: 12px; color: var(--muted) }
@@ -46,6 +46,23 @@ dd { margin: 0 }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
 @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr) } }
 .note code { font: 13px var(--mono) }
+.voice { padding: 22px; display: grid; gap: 18px; align-content: start }
+.voice h3 { margin-bottom: 0 }
+.say { display: grid; grid-template-columns: 7.5em repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-items: center }
+@media (max-width: 620px) { .say { grid-template-columns: minmax(0, 1fr) } .say .head { display: none } }
+.say .head { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.say .kind { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.say figure { margin: 0; min-width: 0 }
+.say figcaption { font-size: 13px; line-height: 1.4; margin-bottom: 4px }
+.voice audio { display: block; width: 100%; height: 34px }
+.long { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px }
+@media (max-width: 620px) { .long { grid-template-columns: minmax(0, 1fr) } }
+.long figure { margin: 0; min-width: 0 }
+.long figcaption { font-size: 13px; color: var(--muted); margin-bottom: 4px }
+.note pre { margin: 8px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 12.5px/1.6 var(--mono) }
+.note { min-width: 0 }
+.note code { overflow-wrap: anywhere }
+.note li { min-width: 0 }
 </style>
 </head>
 <body>
@@ -90,6 +107,70 @@ dd { margin: 0 }
       <p class="hint">The backpack and pole switches above apply here too.</p>
     </div>
   </div>
+
+  <div class="hero" id="voice">
+    <div class="panel voice">
+      <h3>Voice · examples</h3>
+      <div class="say">
+        <span class="head"></span><span class="head">Deutsch</span><span class="head">English</span>
+        <span class="kind">Explains</span>
+        <figure><figcaption>„Ein Design-System ist wie eine Wanderkarte: Es zeigt dir, welche Wege es schon gibt. So musst du nicht jedes Mal neu suchen.“</figcaption><audio controls preload="none" src="voice/samples/bruno-page/de-explain.mp3"></audio></figure>
+        <figure><figcaption>“A design system is like a hiking map: it shows you which trails already exist. So you don't have to search every time.”</figcaption><audio controls preload="none" src="voice/samples/bruno-page/en-explain.mp3"></audio></figure>
+        <span class="kind">Asks</span>
+        <figure><figcaption>„Hast du dich schon mal gefragt, warum der Gipfel von unten so weit weg aussieht?“</figcaption><audio controls preload="none" src="voice/samples/bruno-page/de-question.mp3"></audio></figure>
+        <figure><figcaption>“Have you ever wondered why the summit looks so far away from down here?”</figcaption><audio controls preload="none" src="voice/samples/bruno-page/en-question.mp3"></audio></figure>
+        <span class="kind">Cheers</span>
+        <figure><figcaption>„Geschafft! Schau mal, von hier oben sieht man das ganze Tal!“</figcaption><audio controls preload="none" src="voice/samples/bruno-page/de-excited.mp3"></audio></figure>
+        <figure><figcaption>“We made it! Look, from up here you can see the whole valley!”</figcaption><audio controls preload="none" src="voice/samples/bruno-page/en-excited.mp3"></audio></figure>
+      </div>
+      <h3>Longer pieces</h3>
+      <div class="long">
+        <figure><figcaption>Reference, DE (the clip Bruno is cloned from, 20 s)</figcaption><audio controls preload="none" src="voice/samples/ref-long/de-seed4.mp3"></audio></figure>
+        <figure><figcaption>Reference, EN (20 s)</figcaption><audio controls preload="none" src="voice/samples/ref-long/en-seed4.mp3"></audio></figure>
+        <figure><figcaption>Real video script, DE: cardXchange card exchange (75 s)</figcaption><audio controls preload="none" src="voice/samples/video/bruno-de.mp3"></audio></figure>
+        <figure><figcaption>Real video script, EN (75 s)</figcaption><audio controls preload="none" src="voice/samples/video/bruno-en.mp3"></audio></figure>
+      </div>
+      <p class="hint">More comparisons, including today's macOS voices: <a href="voice/index.html">listening tests</a>.</p>
+    </div>
+    <div class="panel id">
+      <h3>Voice</h3>
+      <dl>
+        <dt>Character</dt><dd>warm, calm, slightly low adult male voice, a little husky, with a smile in it; relaxed, steady pace</dd>
+        <dt>Languages</dt><dd>German and English. French is not good enough yet.</dd>
+        <dt>Pitch</dt><dd>about 115–120 Hz in both languages</dd>
+        <dt>Engine</dt><dd>Qwen3-TTS 1.7B Base by Alibaba's Qwen team, Apache-2.0, through mlx-audio. Runs fully on this Mac, no cloud.</dd>
+        <dt>Origin</dt><dd>VoiceDesign invented the voice from a text description and spoke a 20 s reference per language. Every new line is cloned from that reference, so Bruno always sounds the same.</dd>
+        <dt>Speed</dt><dd>about 10 s to load the model, then roughly real time</dd>
+      </dl>
+    </div>
+  </div>
+
+  <section class="sec two">
+    <div class="note">
+      <h3>How Bruno speaks</h3>
+      <ul>
+        <li><b>Short sentences, one idea each.</b> Every sentence is a clip; a clip that tries two things sounds rushed.</li>
+        <li><b>He talks to one person:</b> „du“ in German, “you” in English. Never „Sie“.</li>
+        <li><b>Hiking pictures, used sparingly:</b> trail, step, summit, map. One picture per idea, then the plain fact.</li>
+        <li><b>Calm by default.</b> Excitement comes from the words (“We made it!”), with an exclamation mark only at real moments.</li>
+        <li><b>Questions open a topic</b>, the next sentence answers them.</li>
+        <li><b>Write it the way it sounds:</b> “twenty-four hours”, not “24 h”; spell names the way they are spoken.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Make a voice-over</h3>
+      <ol>
+        <li>Write the narration, one line per clip, by the rules on the left.</li>
+        <li>Render each line. <code>voice/say.py</code> works like <code>say -o</code>; the extension picks the format.
+<pre>voice/say.py -l de -o clip.wav "Hallo, ich bin Bruno."
+voice/say.py -l en -o clip.m4a -f line.txt</pre></li>
+        <li>Cache the clips by a hash of the text; a re-render of the same text sounds slightly different.</li>
+        <li>Check them with Whisper (<code>mlx-community/whisper-large-v3-turbo-asr-fp16</code>) when every word matters.</li>
+        <li>Lay the clips under the video, each clip as long as its scene.</li>
+      </ol>
+      <p class="hint">All agents on this Mac know the setup from section 13 of <code>~/.claude/CLAUDE.md</code>. The references in <code>voice/ref-long/</code> stay fixed.</p>
+    </div>
+  </section>
 
   <section class="sec">
     <h3>Turnaround</h3>
