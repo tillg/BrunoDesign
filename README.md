@@ -10,6 +10,8 @@
 
 <p align="center">A standard 3D persona plus a matching design system for explainer websites and videos.</p>
 
+<p align="center"><b>Live:</b> <a href="https://tillg.github.io/BrunoDesign/">tillg.github.io/BrunoDesign</a></p>
+
 Personas are built only from three.js primitives (spheres, boxes, cylinders, cones, rings), so they can be rebuilt in Blender for film work. The chosen persona is **Bruno**, a mountain bear, in the **Green Graphite** style: greyscale with one deep green accent, derived from the bear_design spec.
 
 ## Pages
@@ -62,3 +64,7 @@ Listening tests: `voice/index.html`. Research: `docs/voice-research.md`.
 python3 -m http.server 8731
 open http://localhost:8731/personas.html
 ```
+
+## Publishing
+
+Every push to `main` deploys the pages to GitHub Pages (`.github/workflows/pages.yml`): the HTML, CSS and JS in the root plus `docs/` and `voice/`, without the Python scripts and the source WAVs. `index.html` forwards to `bruno.html`.
