@@ -20,6 +20,7 @@ from design_refs import LONG_TEXT
 MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"
 REF = {"de": "de-seed4", "en": "en-seed4"}  # chosen by Till on 2026-12-03
 LANG = {"de": "german", "en": "english"}
+SPEED = 1.08  # tempo factor, pitch kept (ffmpeg atempo); 1.0 sounded a little slow to Till (2026-12-14)
 
 
 def main():
@@ -36,14 +37,11 @@ def main():
     audio = np.concatenate([np.array(r.audio) for r in model.generate(
         text=text, ref_audio=str(HERE / "ref-long" / f"{REF[a.lang]}.wav"), ref_text=LONG_TEXT[a.lang],
         lang_code=LANG[a.lang], temperature=0.6)]).astype(np.float32)
-    out = Path(a.output)
-    if out.suffix == ".wav":
-        wavfile.write(out, model.sample_rate, audio)
-    else:
-        with tempfile.TemporaryDirectory() as tmp:
-            wav = Path(tmp) / "a.wav"
-            wavfile.write(wav, model.sample_rate, audio)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), str(out)], check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "a.wav"
+        wavfile.write(wav, model.sample_rate, audio)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={SPEED}", a.output],
+                       check=True)
 
 
 if __name__ == "__main__":
