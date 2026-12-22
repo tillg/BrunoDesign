@@ -265,6 +265,61 @@ section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--
         </div></div>
     </section>
 
+    <section id="languages">
+      <h2>Languages</h2>
+      <p>A draft of one system for every multilingual site: one page per language, each with its own address, joined by a language switch. The demo page exists in <a href="languages.html">English</a>, <a href="de/languages.html" hreflang="de">German</a> and, partly translated, in <a href="fr/languages.html" hreflang="fr">French</a>.</p>
+
+      <h3>Files and addresses</h3>
+      <p>The default language sits in the root, every other language in a folder named after its code. File names stay the same in all languages, so a page and its translations are easy to match.</p>
+      <pre><code>glaciers.html        English, the default
+de/glaciers.html     Deutsch
+fr/glaciers.html     Français
+green-graphite.css   shared by all: link it as ../green-graphite.css from a folder</code></pre>
+
+      <div class="ex"><h4>Language switch</h4><p>Plain links to the same page in the other language. Two or three languages stand side by side. Each name is written in its own language, never as a flag: a flag is a country, not a language. In the sidebar the switch sits directly under the brand; on pages without a sidebar it goes to the right end of the toolbar.</p>
+        <div class="demo">
+          <nav class="gg-lang" aria-label="Language"><div class="gg-lang-row">
+            <a href="languages.html" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="de/languages.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch" data-close="Schließen">Deutsch</a>
+          </div></nav>
+        </div></div>
+
+      <div class="ex"><h4>Four or more languages</h4><p>The same links in a menu that shows the current language.</p>
+        <div class="demo stack" style="padding:0">
+          <div class="gg-toolbar">Glaciers<span class="gg-spacer"></span>
+            <nav class="gg-lang" aria-label="Language"><details>
+              <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>English</summary>
+              <div class="gg-lang-menu">
+                <a href="#languages" lang="en" hreflang="en" aria-current="page">English</a>
+                <a href="#languages" lang="de" hreflang="de">Deutsch</a>
+                <a href="#languages" lang="fr" hreflang="fr">Français</a>
+                <a href="#languages" lang="it" hreflang="it">Italiano</a>
+              </div>
+            </details></nav>
+          </div>
+        </div></div>
+
+      <div class="ex"><h4>Language hint</h4><p>Visitors are never redirected. If someone's browser or earlier choice prefers a language the page also exists in, <code>gg-lang.js</code> puts this line above the content. Closing it keeps it closed. The text comes from <code>data-hint</code> in the switch.</p>
+        <div class="demo stack">
+          <div class="gg-lang-hint" lang="de"><a href="de/languages.html" hreflang="de">Diese Seite gibt es auch auf Deutsch</a><button type="button" class="gg-icon-btn" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        </div></div>
+
+      <h3>Head of every page</h3>
+      <p>Every language version carries the same list of all versions, itself included, with full addresses. This tells search engines that the pages belong together.</p>
+      <pre><code id="lang-setup"></code></pre>
+
+      <h3>Rules</h3>
+      <ul>
+        <li>Set <code>lang</code> on <code>&lt;html&gt;</code>. Screen readers, hyphenation and spell checking depend on it.</li>
+        <li>Translate everything: title, description, <code>alt</code> and <code>aria-label</code> too. Write dates and numbers the way the language does: 0.5 in English, 0,5 in German.</li>
+        <li>Keep section ids the same in all languages. The switch then leads to the section the visitor is reading.</li>
+        <li>Change all languages in the same commit. If a part is not translated yet, show it in the default language, mark it with <code>lang="en"</code> and say so in a note callout at the top.</li>
+        <li>If a page does not exist in a language, leave that language out of its switch and its list. Never link to a different page instead.</li>
+        <li>German runs longer than English. Don't give buttons, tabs or table columns a fixed width, and check every version at 375px.</li>
+        <li>Bruno says „du“ in German and “you” in English, and his voice clip is in the language of the page.</li>
+      </ul>
+    </section>
+
     <section id="bruno">
       <h2>Bruno and imagery</h2>
       <div class="bruno">
@@ -362,6 +417,7 @@ section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="common.js"></script>
 <script src="bruno.js"></script>
+<script src="gg-lang.js"></script>
 <script src="livereload.js"></script>
 <script>
 (function () {
@@ -410,6 +466,18 @@ section + section { border-top: 1px solid var(--gg-hairline); margin-top: var(--
     pre.innerHTML = "<code>" + esc(lines.map((l) => l.slice(indent)).join("\n")) + "</code>";
     d.after(pre);
   });
+
+  document.getElementById("lang-setup").innerHTML = esc([
+    '<html lang="de">',
+    '<head>',
+    '  <title>Wie sich ein Gletscher bewegt</title>',
+    '  <link rel="alternate" hreflang="en" href="https://example.com/glaciers.html">',
+    '  <link rel="alternate" hreflang="de" href="https://example.com/de/glaciers.html">',
+    '  <link rel="alternate" hreflang="x-default" href="https://example.com/glaciers.html">',
+    '  <link rel="stylesheet" href="../green-graphite.css">',
+    '  <script src="../gg-lang.js" defer></'+'script>',
+    '</head>'
+  ].join("\n"));
 
   document.getElementById("starter").innerHTML = esc([
     '<!doctype html>',

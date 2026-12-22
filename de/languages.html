@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wozu ein Design-System gut ist</title>
+<meta name="description" content="Bruno erklärt Design-Systeme mit einer Wanderkarte.">
+<link rel="alternate" hreflang="en" href="https://tillg.github.io/BrunoDesign/languages.html">
+<link rel="alternate" hreflang="de" href="https://tillg.github.io/BrunoDesign/de/languages.html">
+<link rel="alternate" hreflang="fr" href="https://tillg.github.io/BrunoDesign/fr/languages.html">
+<link rel="alternate" hreflang="x-default" href="https://tillg.github.io/BrunoDesign/languages.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="../green-graphite.css">
+<script src="../gg-lang.js" defer></script>
+<style>
+/* Demo page for the multilingual system, one file per language. Only layout here; colours, type and the language switch come from green-graphite.css. */
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 12px 8px; color: var(--gg-sidebar-text-2); font: 500 16px var(--gg-font-heading) }
+.brand img { width: 28px; height: 28px }
+.gg-column { max-width: var(--gg-column) }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: var(--gg-space-6); align-items: center }
+.intro h1 { padding: 0 }
+.nowrap { white-space: nowrap }
+.intro img { width: 100% }
+@media (max-width: 600px) { .intro { grid-template-columns: minmax(0, 1fr) } .intro img { width: 96px; order: -1 } }
+.voice { margin: var(--gg-space-5) 0 }
+.voice blockquote { font-size: 18px }
+.voice audio { display: block; width: 100%; height: 36px }
+.actions { display: flex; flex-wrap: wrap; gap: var(--gg-space-3); margin-top: var(--gg-space-5) }
+</style>
+</head>
+<body class="gg">
+<div class="gg-page">
+  <aside class="gg-sidebar" aria-label="Navigation">
+    <div class="brand"><img src="../docs/images/bruno-logo.svg" alt="">Bruno</div>
+    <nav class="gg-lang" aria-label="Sprache"><div class="gg-lang-row">
+      <a href="../languages.html" lang="en" hreflang="en" data-hint="This page is also available in English" data-close="Close">English</a>
+      <a href="../de/languages.html" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="../fr/languages.html" lang="fr" hreflang="fr" data-hint="Cette page existe aussi en français" data-close="Fermer">Français</a>
+    </div></nav>
+    <div class="gg-side-label">Auf dieser Seite</div>
+    <a class="gg-nav-item" href="#map">Die Karte</a>
+    <a class="gg-nav-item" href="#inside">Was darauf ist</a>
+    <a class="gg-nav-item" href="#limits">Wo sie aufhört</a>
+    <div class="gg-side-label">Mehr</div>
+    <a class="gg-nav-item" href="../design-system.html#languages">So funktioniert diese Seite</a>
+  </aside>
+
+  <main class="gg-main">
+  <article class="gg-column">
+
+    <header class="intro">
+      <div>
+        <h1 class="gg-display">Wozu ein <span class="nowrap">Design-System</span> gut ist</h1>
+        <p class="gg-meta" style="margin:8px 0 0"><time datetime="2026-12-22">22. Dezember 2026</time> · 1 Min. Lesezeit</p>
+      </div>
+      <img src="../docs/images/bruno-logo.svg" alt="Bruno, ein grauer Bär mit grünem Schal">
+    </header>
+
+    <section id="map">
+      <h2>Die Karte</h2>
+      <p>Stell dir vor, du gehst wandern und musst den Weg jedes Mal ganz neu suchen. So fühlt es sich an, eine Website ohne gemeinsame Regeln zu bauen.</p>
+      <div class="voice">
+        <blockquote>„Ein Design-System ist wie eine Wanderkarte: Es zeigt dir, welche Wege es schon gibt. So musst du nicht jedes Mal neu suchen.“</blockquote>
+        <audio controls preload="none" src="../voice/samples/bruno-page/de-explain.mp3" aria-label="Bruno spricht diesen Satz"></audio>
+      </div>
+    </section>
+
+    <section id="inside">
+      <h2>Was darauf ist</h2>
+      <ul>
+        <li><b>Farben und Größen</b>, die schon entschieden sind</li>
+        <li><b>Bausteine</b> wie Schaltflächen, Tabellen und Hinweise</li>
+        <li><b>Regeln</b>, wann du welchen davon nimmst</li>
+      </ul>
+      <div class="gg-table-wrap"><table class="gg-table">
+        <thead><tr><th>In Green Graphite</th><th class="num">Wert</th></tr></thead>
+        <tbody>
+          <tr><td>Stufe zwischen den Überschriften</td><td class="num">1,125</td></tr>
+          <tr><td>Zeilenhöhe im Fließtext</td><td class="num">1,75</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="limits">
+      <h2>Wo sie aufhört</h2>
+      <p>Eine Karte läuft nicht für dich. Das Ziel suchst du dir immer noch selbst aus, und manchmal ist die Aussicht neben dem Weg am schönsten.</p>
+    </section>
+
+    <div class="actions">
+      <a class="gg-btn gg-btn--primary" href="../design-system.html">Design-System öffnen</a>
+      <a class="gg-btn gg-btn--secondary" href="../bruno.html">Bruno kennenlernen</a>
+    </div>
+
+  </article>
+  </main>
+</div>
+<script src="../livereload.js"></script>
+</body>
+</html>
