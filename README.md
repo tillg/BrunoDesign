@@ -40,6 +40,10 @@ The Green Graphite design system: principles, colour tokens for light and dark, 
 
 ![Design system page](docs/images/design-system.png)
 
+### Multilingual pages (draft): `languages.html`
+
+A demo page in English (`languages.html`), German (`de/languages.html`) and partly French (`fr/languages.html`): one page per language, joined by a language switch and `hreflang` links. Structure and rules: section "Languages" in `design-system.html`.
+
 ## Voice
 
 Bruno speaks German and English, rendered locally with Qwen3-TTS (mlx-audio), cloned from the chosen references in `voice/ref-long/`. Use it like `say -o`:
@@ -55,6 +59,7 @@ Listening tests: `voice/index.html`. Research: `docs/voice-research.md`.
 - `common.js`, `common.css`: persona kit, styles, personas, shared page chrome
 - `bruno.js`: Bruno working copy (persona, logo mark, walk cycle)
 - `green-graphite.css`: design-system tokens (`--gg-*`) and components (`.gg-*`)
+- `gg-lang.js`: remembers the chosen language and hints at a page in the visitor's language
 - `livereload.js`: reloads open pages on localhost when a file changes
 - `docs/images/`: README illustrations, Bruno logo and app icon as SVG
 
@@ -67,4 +72,4 @@ open http://localhost:8731/personas.html
 
 ## Publishing
 
-Every push to `main` deploys the pages to GitHub Pages (`.github/workflows/pages.yml`): the HTML, CSS and JS in the root plus `docs/` and `voice/`, without the Python scripts and the source WAVs. `index.html` forwards to `bruno.html`.
+Every push to `main` deploys the pages to GitHub Pages (`.github/workflows/pages.yml`): the HTML, CSS and JS in the root plus `docs/`, `voice/` and the language folders `de/` and `fr/`, without the Python scripts and the source WAVs. `index.html` forwards to `bruno.html`.

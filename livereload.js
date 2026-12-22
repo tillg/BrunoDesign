@@ -3,7 +3,7 @@
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
   // shared files live next to this script, so pages in subfolders (voice/) watch the same files
   const base = document.currentScript.src;
-  const files = [location.pathname].concat(["common.js", "common.css", "bruno.js", "green-graphite.css", "livereload.js"].map((f) => new URL(f, base).pathname));
+  const files = [location.pathname].concat(["common.js", "common.css", "bruno.js", "green-graphite.css", "gg-lang.js", "livereload.js"].map((f) => new URL(f, base).pathname));
   const seen = {};
   async function check() {
     for (const f of files) {

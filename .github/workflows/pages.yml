@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html *.css *.js _site/
-          cp -r docs voice _site/
+          cp -r docs voice de fr _site/
           find _site/voice \( -name "*.py" -o -name "*.wav" -o -name __pycache__ \) -prune -exec rm -rf {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
